@@ -1,0 +1,19 @@
+{
+  "name": "luviolite-web",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @luviolite/app dev",
+    "dev:ext": "pnpm --filter @luviolite/extension dev",
+    "dev:ext:firefox": "pnpm --filter @luviolite/extension dev:firefox",
+    "build": "pnpm -r build",
+    "build:site": "pnpm --filter @luviolite/extension package && pnpm --filter @luviolite/app build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "node scripts/prepare-fixtures.mjs && pnpm -r test",
+    "fixtures": "node scripts/capture-fixtures.mjs"
+  }
+}

@@ -1,0 +1,66 @@
+# The iOS app's Xcode project, generated with XcodeGen (`xcodegen generate`
+# in this folder) so no .xcodeproj is kept in git. CI does the same.
+name: LuvioLite
+options:
+  bundleIdPrefix: com.argonstone.luviolite
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+packages:
+  LuvioLiteCore:
+    path: LuvioLiteCore
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+targets:
+  LuvioLite:
+    type: application
+    platform: iOS
+    sources:
+      - path: LuvioLite
+    dependencies:
+      - package: LuvioLiteCore
+    scheme:
+      testTargets: [LuvioLiteUITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.argonstone.luviolite.ios
+        PRODUCT_NAME: LuvioLite
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+    info:
+      path: LuvioLite/Info.plist
+      properties:
+        CFBundleDisplayName: Luvio-lite
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+  # Screenshots of the main screens in the simulator (CI keeps them as an
+  # artifact), for checking a design change without a phone.
+  LuvioLiteUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: LuvioLiteUITests
+    dependencies:
+      - target: LuvioLite
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.argonstone.luviolite.ios.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: LuvioLite
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
